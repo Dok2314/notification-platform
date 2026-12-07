@@ -1,0 +1,17 @@
+services:
+  notification:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: notification-platform:latest
+    container_name: notification-platform
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: jaeger:4318
+    ports:
+      - "18081:18081"
+    networks:
+      - backend-network
+
+networks:
+  backend-network:
+    external: true
