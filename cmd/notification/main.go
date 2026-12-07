@@ -16,7 +16,7 @@ import (
 
 func main() {
 	if err := godotenv.Load(); err != nil {
-		log.Fatal("load .env: ", err)
+		log.Println("no .env file found, using environment variables")
 	}
 
 	ctx := context.Background()
