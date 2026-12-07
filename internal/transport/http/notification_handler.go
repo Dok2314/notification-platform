@@ -2,6 +2,7 @@ package http
 
 import (
 	"encoding/json"
+	"log"
 	"net/http"
 	"strings"
 )
@@ -40,6 +41,13 @@ func PaymentStatusHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Status should not be empty", http.StatusBadRequest)
 		return
 	}
+
+	log.Printf(
+		"received payment notification: payment_id=%s user_id=%s status=%s",
+		request.PaymentID,
+		request.UserID,
+		request.Status,
+	)
 
 	w.Header().Set("Content-Type", "application/json")
 	response := map[string]string{
