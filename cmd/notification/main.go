@@ -10,6 +10,8 @@ import (
 
 	"github.com/joho/godotenv"
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
+
+	notificationhttp "notification-platform/internal/transport/http"
 )
 
 func main() {
@@ -35,11 +37,13 @@ func main() {
 		fmt.Fprintln(w, "ok")
 	})
 
+	mux.HandleFunc("POST /notifications/payment-status", notificationhttp.PaymentStatusHandler)
+
 	handler := otelhttp.NewHandler(mux, "notification-platform")
 
-	log.Println("notification-platform started on :8081")
+	log.Println("notification-platform started on :18081")
 
-	if err := http.ListenAndServe(":8081", handler); err != nil {
+	if err := http.ListenAndServe(":18081", handler); err != nil {
 		log.Fatal(err)
 	}
 }
