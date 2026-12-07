@@ -6,7 +6,8 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/Dok2314/notification-platform/internal/infrastructure/observability"
+	"notification-platform/internal/infrastructure/observability"
+
 	"github.com/joho/godotenv"
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
 )
